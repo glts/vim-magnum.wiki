@@ -1,6 +1,7 @@
-## Division and remainder
+Notes on design and implementation choices.
 
-A note on names and function of `Div`, `Rem`, and `DivRem`.
+
+## Division and remainder
 
 While there is generally no contention among programming languages as far as the quotient and remainder of positive operands are concerned, they do disagree when it comes to the quotient and remainder of negative operands. Here's a quick overview and comparison with other programming languages.
 
