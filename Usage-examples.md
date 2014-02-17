@@ -28,7 +28,7 @@ endfor
 ## Average voting time
 
 Given some UNIX timestamps, determine the average. This is something you
-couldn't do with Vim numbers.
+can't do with Vim numbers.
 
 ```vim
 let times = [
