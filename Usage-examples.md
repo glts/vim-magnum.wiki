@@ -50,7 +50,7 @@ let average = sum.Div(tally).Number()
 
 ## Prevent number overflow
 
-You can use this library to prevent integer overflow from happening.
+You can use this library to prevent integer overflow.
 
 ```vim
 let userinput = input("Please enter a number: ")
