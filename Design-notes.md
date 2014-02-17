@@ -16,3 +16,26 @@ Similarly, **`Rem`**
 *   but it is _not_ the same as `%` in Python, Ruby, Perl, and Tcl, which implement floored division.
 
 For `Div`, `Rem`, and `DivRem` the Java standard library class `java.math.BigInteger` is a close model in both name and behaviour: it has `divide`, `remainder`, and `divideAndRemainder`, which produce the same results as the corresponding functions of magnum.vim.
+
+### Euclidean division and modulus
+
+The fact that `DivRem` implements truncating division is a matter of design. If you need a different type of division you must implement it yourself.
+
+For example, here is an extension of magnum.vim that implements Euclidean division and modulus.
+
+```vim
+" Returns the pair [quotient, modulus] obtained by dividing x by y using
+" Euclidean division.
+function! DivMod(x, y) abort
+  let [l:q, l:r] = a:x.DivRem(a:y)
+  if !l:r.IsNegative()
+    return [l:q, l:r]
+  elseif a:y.IsPositive()
+    return [l:q.Sub(g:magnum#ONE), l:r.Add(a:y)]
+  else
+    return [l:q.Add(g:magnum#ONE), l:r.Sub(a:y)]
+  endif
+endfunction
+```
+
+See [Daan Leijen, 'Division and modulus for computer scientists'](http://research.microsoft.com/pubs/151917/divmodnote.pdf).
