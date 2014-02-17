@@ -234,3 +234,21 @@ echo word
 ```
 
 Echoes `lmireppo`.
+
+
+## Euclidean division and modulus
+
+For an example of how to extend the capabilities of magnum.vim check out
+the [example given over
+here](https://github.com/glts/vim-magnum/wiki/Design-notes#wiki-euclidean-division-and-modulus).
+
+```vim
+let a = magnum#Int(-13)
+let b = magnum#Int(4)
+echo map(a.DivRem(b), 'v:val.Number()')
+" [-3, -1]
+echo map(DivMod(a, b), 'v:val.Number()')
+" [-4, 3]
+```
+
+That's all for today, thank you for reading.
