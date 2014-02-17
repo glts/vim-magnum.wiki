@@ -203,3 +203,33 @@ echo result.String()[0:9]
 ```
 
 Echoes `5537376230`.
+
+
+## Testing for zero
+
+In descending order of sanity.
+
+```vim
+let void = value.IsZero()
+
+let void = value.Eq(magnum#ZERO)
+let void = value.Cmp(magnum#ZERO) == 0
+let void = value.Eq(magnum#Int('0'))
+let void = str2nr(value.String(16), 16) == eval('0x0')
+```
+
+Only bad ideas here. Don't ever use anything except the first.
+
+
+## Pronounceable Git commit hashes
+
+I'm not getting desperate here. This is interesting.
+
+```vim
+let hash = 'b909f0e074b40c5e543c6409f0eb768d7ff00fb5'
+let n = magnum#Int(hash, 16)
+let word = substitute(n.String(36), '[0-9qv-z]', '', 'g')[:8]
+echo word
+```
+
+Echoes 'lmireppo'.
