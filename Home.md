@@ -1,1 +1,3 @@
-Welcome to the vim-magnum wiki!
+This is the wiki for magnum.vim.
+
+*   [[Usage examples]]
