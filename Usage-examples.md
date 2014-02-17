@@ -23,3 +23,45 @@ for i in range(1, 100)
   endif
 endfor
 ```
+
+
+## Average voting time
+
+Given some UNIX timestamps, determine the average. This is something you
+couldn't do with Vim numbers.
+
+```vim
+let times = [
+  \ 1390938148,
+  \ 1390759759,
+  \ 1391028429,
+  \ 1390992724,
+  \ 1391100465,
+  \ ]
+
+let sum = magnum#ZERO
+for time in times
+  let sum = sum.Add(magnum#Int(time))
+endfor
+let tally = magnum#Int(len(times))
+let average = sum.Div(tally).Number()
+```
+
+
+## Prevent number overflow
+
+You can use this library to prevent integer overflow from happening.
+
+```vim
+let userinput = input("Please enter a number: ")
+try
+  let n = magnum#Int(userinput).Number()
+catch /ERROR(NumberOverflow)/
+  echo "The number you entered is too big!"
+  return
+endtry
+" ...
+```
+
+`Integer.Number` throws a `ERROR(NumberOverflow)` exception when the
+Integer value doesn't fit in a Vim number.
