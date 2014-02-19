@@ -71,11 +71,12 @@ Integer value doesn't fit in a Vim number.
 
 The constructor `magnum#Int` and the accessor `String` both take an
 optional argument in the range from 2 to 36 to specify the base to be
-used. These are safer than the built-in `str2nr` and `printf`:
+used. These are safer and more powerful than the built-in `str2nr` and
+`printf`:
 
 ```vim
 echo    magnum#Int('9876543210').String()   str2nr('9876543210')
-echo    magnum#Int('base-16?', 16)          str2nr('base-16?', 16)
+echo    magnum#Int('base-16?!', 16)         str2nr('base-16?!', 16)
 echo    magnum#Int('3101234567').String()   printf('%d', '3101234567')
 echo    magnum#Int(-0x21d).String(16)       printf('%x', -0x21d)
 echo    magnum#Int(74621).String(2)
