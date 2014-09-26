@@ -93,7 +93,7 @@ An obligatory example problem. The factorial of 21 is
 21!&nbsp;=&nbsp;21&nbsp;·&nbsp;20&nbsp;·&nbsp;19&nbsp;·&nbsp;...&nbsp;·&nbsp;1,
 that is, a pretty large number. Here is an elegant solution using the
 `maktaba#function#Reduce1` function provided by the
-[Maktaba](https://github.com/google/maktaba) library.
+[Maktaba](https://github.com/google/vim-maktaba) library.
 
 ```vim
 function! Multiply(a, b)
