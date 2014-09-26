@@ -107,6 +107,30 @@ echo maktaba#function#Reduce1(factors, 'Multiply').String()
 Echoes `51090942171709440000`.
 
 
+## Random 64-bit UID
+
+> **Note:** The random number generator is an experimental feature not
+> yet included in any release. Stay tuned.
+
+`magnum#random#NextInt` is a simple but effective random number
+generator. For example, you could enter the command `:echo
+magnum#random#NextInt(magnum#Int(6)).Add(magnum#ONE).Number()` to
+simulate one die roll.
+
+Here is a more practical example. In Java, good practice dictates that
+all `Serializable` classes have a field `static final long
+serialVersionUID` that holds a 64-bit signed integer ID.
+
+I like to use a mapping to insert a random `long` after the cursor
+exactly for this purpose:
+
+```vim
+let two64 = magnum#Int(2).Pow(64)
+let two63 = magnum#Int(2).Pow(63)
+nnoremap <Leader>rl "=magnum#random#NextInt(two64).Sub(two63).String()<CR>p
+```
+
+
 ## Euler problem 13
 
 Solution to [Euler problem 13, 'Large
