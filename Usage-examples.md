@@ -109,8 +109,9 @@ Echoes `51090942171709440000`.
 
 ## Random 64-bit UID
 
-> **Note:** The random number generator is an experimental feature not
-> yet included in any release. Stay tuned.
+> **Note:** The random number generator is an
+> [experimental feature](https://github.com/glts/vim-magnum/tree/feature-random-numbers)
+> not yet included in any release. Stay tuned.
 
 `magnum#random#NextInt` is a simple but effective random number
 generator. For example, you could enter the command `:echo
