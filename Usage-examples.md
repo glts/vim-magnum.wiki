@@ -109,18 +109,14 @@ Echoes `51090942171709440000`.
 
 ## Random 64-bit UID
 
-> **Note:** The random number generator is an
-> [experimental feature](https://github.com/glts/vim-magnum/tree/feature-random-numbers)
-> not yet included in any release. Stay tuned.
-
 `magnum#random#NextInt` is a simple but effective random number
-generator. For example, you could enter the command `:echo
+generator. For example, enter the command `:echo
 magnum#random#NextInt(magnum#Int(6)).Add(magnum#ONE).Number()` to
 simulate one die roll.
 
-Here is a more practical example. In Java, good practice dictates that
-all `Serializable` classes have a field `static final long
-serialVersionUID` that holds a 64-bit signed integer ID.
+Here is a more practical example. In Java, `Serializable` classes should
+generally have a field `static final long serialVersionUID` that holds a
+64-bit signed integer ID.
 
 I like to use a mapping to insert a random `long` after the cursor
 exactly for this purpose:
