@@ -87,26 +87,6 @@ echo    magnum#Int(74621).String(2)
 ```
 
 
-## Large factorial
-
-An obligatory example problem. The factorial of 21 is
-21!&nbsp;=&nbsp;21&nbsp;·&nbsp;20&nbsp;·&nbsp;19&nbsp;·&nbsp;...&nbsp;·&nbsp;1,
-that is, a pretty large number. Here is an elegant solution using the
-`maktaba#function#Reduce1` function provided by the
-[Maktaba](https://github.com/google/vim-maktaba) library.
-
-```vim
-function! Multiply(a, b)
-  return a:a.Mul(a:b)
-endfunction
-
-let factors = map(range(1, 21), 'magnum#Int(v:val)')
-echo maktaba#function#Reduce1(factors, 'Multiply').String()
-```
-
-Echoes `51090942171709440000`.
-
-
 ## Random 64-bit UID
 
 `magnum#random#NextInt` is a simple but effective random number
