@@ -81,7 +81,7 @@ echo    magnum#Int(-0x21d).String(16)       printf('%x', -0x21d)
 echo    magnum#Int(74621).String(2)
 
 " (1)   '9876543210'                        '1286608618'
-" (2)   throws ERROR(BadValue)              '186'
+" (2)   throws exception                    '186'
 " (3)   '-21d'                              'fffffde3'
 " (4)   '10010001101111101'
 ```
