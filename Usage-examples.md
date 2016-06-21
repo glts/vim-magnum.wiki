@@ -54,17 +54,17 @@ You can use this library to prevent integer overflow.
 
 ```vim
 let userinput = input("Please enter a number: ")
+let int = magnum#Int(userinput)
+
 try
-  let n = magnum#Int(userinput).Number()
-catch /ERROR(NumberOverflow)/
+  let n = int.Number()
+catch /^magnum:/
   echo "The number you entered is too big!"
-  return
 endtry
-" ...
 ```
 
-`Integer.Number` throws a `ERROR(NumberOverflow)` exception when the
-Integer value doesn't fit in a Vim number.
+`Integer.Number` throws an exception when the Integer value doesn't fit
+in a Vim number.
 
 
 ## Base conversion
