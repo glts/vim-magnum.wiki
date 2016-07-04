@@ -103,9 +103,8 @@ I like to use a mapping to insert a random `long` after the cursor
 exactly for this purpose:
 
 ```vim
-let two64 = magnum#Int(2).Pow(64)
 let two63 = magnum#Int(2).Pow(63)
-nnoremap <Leader>rl "=magnum#random#NextInt(two64).Sub(two63).String()<CR>p
+nnoremap <Leader>rl "=magnum#random#NextInt(two63.Neg(), two63).String()<CR>p
 ```
 
 
