@@ -28,7 +28,8 @@ endfor
 ## Average voting time
 
 Given some UNIX timestamps, determine the average. This is something you
-can't do with Vim numbers.
+can't do with Vim numbers. (Or couldn't: Vim version 7.4.1976 has added
+support for 64-bit integers when the feature `+num64` is enabled.)
 
 ```vim
 let times = [
